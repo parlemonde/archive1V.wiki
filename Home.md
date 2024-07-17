@@ -40,6 +40,41 @@ Il y a deux manière d'utiliser le projet :
 * localement  
 * github action
 
+## GitHub Actions
+
+Le projet utilise GitHub Actions pour automatiser le processus d'archivage et de déploiement. 
+
+### Paramètres
+
+Avant de déclencher une nouvelle exécution de la Github Action il faut vérifier les paramètres : 
+
+Dans le menu `Setttings`, `Secrets and variables` puis `Action`
+
+Dans l'onglet `Secrets`: paramètre secret, on ne peut pas consulter la valeur actuelle du paramètre pour des raisons de sécurité, seulement le mettre à jour avec une nouvelle valeur. Une fois créé cette paramètres ne nécessite que rarement des évolutions.
+
+```
+ADMIN_USERNAME=<votre_nom_utilisateur>
+ADMIN_PASSWORD=<votre_mot_de_passe>
+AWS_ACCESS_KEY_ID=<votre_clé_aws>
+AWS_SECRET_ACCESS_KEY=<votre_clé_secrète_aws>
+```
+
+Dans l'onglet `Variables`: paramètre accessible a tout le monde, permettent de configurer les variables d'environnement utilisé par la Github Action.
+
+```
+URL_TO_ARCHIVE=<url_du_site_1village>
+S3_BUCKET_NAME=<nom_de_votre_bucket_s3>
+YEAR=<année_à_archiver>
+```
+
+Exemple pour l'environnement de staging : 
+
+```
+URL_TO_ARCHIVE=https://1v-staging.parlemonde.org
+S3_BUCKET_NAME=1village-staging
+YEAR=2023-2024
+```
+
 ## Localement
 ### Prérequis
 
@@ -49,30 +84,42 @@ Il y a deux manière d'utiliser le projet :
 ### Installation
 
 Clonez le repository :
-`Copygit clone https://github.com/parlemonde/archive1V`
+`git clone https://github.com/parlemonde/archive1V`
 
 Installez les dépendances :
-`Copyyarn install`
-
+`yarn install`
 
 ### Configuration
 Créez un fichier .env à la racine du projet avec les variables suivantes :
-`URL_TO_ARCHIVE=<url_du_site_1village>`
-`ADMIN_USERNAME=<votre_nom_utilisateur>`
-`ADMIN_PASSWORD=<votre_mot_de_passe>`
-`AWS_ACCESS_KEY_ID=<votre_clé_aws>`
-`AWS_SECRET_ACCESS_KEY=<votre_clé_secrète_aws>`
-`S3_BUCKET_NAME=<nom_de_votre_bucket_s3>`
-`YEAR=<année_à_archiver>`
+
+```
+URL_TO_ARCHIVE=<url_du_site_1village>
+ADMIN_USERNAME=<votre_nom_utilisateur>
+ADMIN_PASSWORD=<votre_mot_de_passe>
+AWS_ACCESS_KEY_ID=<votre_clé_aws>
+AWS_SECRET_ACCESS_KEY=<votre_clé_secrète_aws>
+S3_BUCKET_NAME=<nom_de_votre_bucket_s3>
+YEAR=<année_à_archiver>
+```
+
+Exemple pour l'environnement de staging : 
+
+```
+URL_TO_ARCHIVE=https://1v-staging.parlemonde.org
+ADMIN_USERNAME=PLMO1_admin
+ADMIN_PASSWORD=<xxx>
+S3_ACCESS_KEY=<xxx>
+S3_SECRET_KEY=<xxx>
+S3_BUCKET_NAME=1village-staging
+YEAR=2023-2024
+```
 
 ### Exécution
 Pour lancer l'archivage :
 `yarn start`
+
 Pour déployer l'archive sur S3 :
 `yarn deploy`
-
-Workflow GitHub Actions
-Le projet utilise GitHub Actions pour automatiser le processus d'archivage et de déploiement. Le workflow est déclenché lors de la création d'un tag et effectue les étapes suivantes :
 
 
 
