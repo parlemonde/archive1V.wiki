@@ -37,8 +37,8 @@ Le projet est organisé en plusieurs fichiers TypeScript :
 
 ## Configuration et utilisation
 Il y a deux manière d'utiliser le projet : 
-* localement  
-* github action
+* localement, sur une machine Windows ou Mac.
+* github action, depuis le dépôt `archive1V`.
 
 ## GitHub Actions
 
