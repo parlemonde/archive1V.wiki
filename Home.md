@@ -75,8 +75,12 @@ S3_BUCKET_NAME=1village-staging
 YEAR=2023-2024
 ```
 
+### Execution 
+
+Pour lancer l'execution de l'archivage d'une nouvelle année : dans le menu `Actions`, ensuite dans le menu lateral choisir le workflow `Archive` puis cliquer sur le bouton `Run workflow`.
+
 ## Localement
-### Prérequis
+### Prérequis 
 
 * Node.js (version 20.11.1 ou supérieure)
 * Yarn
