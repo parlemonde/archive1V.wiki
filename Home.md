@@ -6,7 +6,7 @@ L'objectif principal est de créer des archives annuelles du site 1Village, perm
 
 L'archivage est réalisé par des scripts Typescript et la libraire Puppeteer. Cette librairie simule un utilisateur qui se rend sur le site 1Village via son navigateur pour ensuite télécharger le contenu du site. 
 Une fois l'archivage d'une année scolaire réalisé les données sont stockées sur AWS S3.
-Chaque année archivée est accessible depuis le site 1Village dans le `portail admin`, menu `Gérer`, `Paramétrer 1Village` puis `Archiver`. Un lien est disponible pour accéder a l'archive d'une année archivée.
+Chaque année archivée est accessible depuis le site 1Village dans le `portail admin`, menu `Gérer`, `Paramétrer 1Village` puis `Archiver`. Un lien est disponible pour accéder à l'archive d'une année déjà archivée.
 
 Exemple d'archive pour l'année 2023-2024 de l'environnement de Staging : `https://1v-staging.parlemonde.org/api/archives/2023-2024` 
 
@@ -37,26 +37,26 @@ Le projet est organisé en plusieurs fichiers TypeScript :
 ## Fonctionnalités principales
 
 * Authentification automatisée : Le script se connecte automatiquement au site 1Village.
-* Navigation et capture : Parcourt pour chaque Village la pages d'accueil, les 3 phases et toutes les activités. Mais ne gère pas les parties : portails admin, création de contenu, gestion de comptes, etc...
+* Navigation et capture : Parcourt pour chaque Village la page d'accueil, les 3 phases et toutes les activités. Mais ne gère pas les parties : portails admin, création de contenu, gestion de comptes, etc...
 * Génération d'index : Crée une page d'index pour faciliter la navigation dans l'archive.
 * Déploiement sur AWS S3 : Permet de déployer l'archive générée sur un bucket S3.
 
 ## Configuration et utilisation
-Il y a deux manière d'utiliser le projet : 
+Il y a deux manières d'utiliser le projet : 
 * **Localement**, sur une machine Windows ou Mac.
 * **Github action**, depuis le dépôt `archive1V`.
 
 ## GitHub Actions
 
-Le projet utilise GitHub Actions pour automatiser le processus d'archivage et de déploiement. 
+Le projet utilise GitHub Actions pour automatiser le processus d'archivage et de déploiement.
 
 ### Paramètres
 
-Avant de déclencher une nouvelle exécution de la Github Action il faut vérifier les paramètres : 
+Avant de déclencher une nouvelle exécution de la GitHub Action, il faut vérifier les paramètres :
 
 Dans le menu `Setttings`, `Secrets and variables` puis `Action`
 
-Dans l'onglet `Secrets`: paramètre secret, on ne peut pas consulter la valeur actuelle du paramètre pour des raisons de sécurité, seulement le mettre à jour avec une nouvelle valeur. Une fois créé ces paramètres ne nécessitent que rarement des évolutions.
+Dans l'onglet `Secrets`: paramètres secrets, on ne peut pas consulter la valeur actuelle du paramètre pour des raisons de sécurité, seulement la mettre à jour avec une nouvelle valeur. Une fois créés, ces paramètres ne nécessitent que rarement des évolutions.
 
 ```
 ADMIN_USERNAME=<votre_nom_utilisateur>
@@ -65,7 +65,7 @@ AWS_ACCESS_KEY_ID=<votre_clé_aws>
 AWS_SECRET_ACCESS_KEY=<votre_clé_secrète_aws>
 ```
 
-Dans l'onglet `Variables`: paramètre accessible a tout le monde, permettent de configurer les variables d'environnement utilisé par la Github Action.
+Dans l'onglet `Variables`: paramètres accessibles à tout le monde, permettent de configurer les variables d'environnement utilisées par la Github Action.
 
 ```
 URL_TO_ARCHIVE=<url_du_site_1village>
@@ -85,13 +85,11 @@ YEAR=2023-2024
 
 Pour lancer l'execution de l'archivage d'une nouvelle année : dans le menu `Actions`, ensuite dans le menu lateral choisir le workflow `Archive` puis cliquer sur le bouton `Run workflow`.
 
-Pour vérifier que le run c'est bien déroulé, on peut consulter les logs de l'execution dans dans le menu `Actions`, ensuite dans le menu lateral choisir le workflow `Archive` puis cliquer sur l'execution la plus récente. Ensuite dans l'onglet `Jobs` sélectionner `archive`.
+Pour vérifier que le run c'est bien déroulé, on peut consulter les logs de l'exécution dans le menu `Actions`, ensuite dans le menu latéral choisir le workflow `Archive` puis cliquer sur l'exécution la plus récente. Ensuite dans l'onglet `Jobs` sélectionner `archive`.
 Les logs complets sont alors disponible mais les parties les plus intéressantes sont :
 
 * `Run yarn start` détaille l'archivage village par village, phase par phase et liste toutes les activités.
 * `Run yarn deploy` détaille l'envoi sur S3 des données archivées.
-
-
 
 ## Localement
 ### Prérequis 
