@@ -50,7 +50,7 @@ Avant de déclencher une nouvelle exécution de la Github Action il faut vérifi
 
 Dans le menu `Setttings`, `Secrets and variables` puis `Action`
 
-Dans l'onglet `Secrets`: paramètre secret, on ne peut pas consulter la valeur actuelle du paramètre pour des raisons de sécurité, seulement le mettre à jour avec une nouvelle valeur. Une fois créé cette paramètres ne nécessite que rarement des évolutions.
+Dans l'onglet `Secrets`: paramètre secret, on ne peut pas consulter la valeur actuelle du paramètre pour des raisons de sécurité, seulement le mettre à jour avec une nouvelle valeur. Une fois créé ces paramètres ne nécessitent que rarement des évolutions.
 
 ```
 ADMIN_USERNAME=<votre_nom_utilisateur>
