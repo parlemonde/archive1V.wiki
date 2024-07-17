@@ -85,6 +85,14 @@ YEAR=2023-2024
 
 Pour lancer l'execution de l'archivage d'une nouvelle année : dans le menu `Actions`, ensuite dans le menu lateral choisir le workflow `Archive` puis cliquer sur le bouton `Run workflow`.
 
+Pour vérifier que le run c'est bien déroulé, on peut consulter les logs de l'execution dans dans le menu `Actions`, ensuite dans le menu lateral choisir le workflow `Archive` puis cliquer sur l'execution la plus récente. Ensuite dans l'onglet `Jobs` sélectionner `archive`.
+Les logs complets sont alors disponible mais les parties les plus intéressantes sont :
+
+* `Run yarn start` détaille l'archivage village par village, phase par phase et liste toutes les activités.
+* `Run yarn deploy` détaille l'envoi sur S3 des données archivées.
+
+
+
 ## Localement
 ### Prérequis 
 
