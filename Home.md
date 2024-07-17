@@ -4,6 +4,12 @@
 Ce projet est un outil d'archivage automatisé pour le site web 1Village. Il est conçu pour capturer et sauvegarder (srapper) le contenu du site, y compris les pages HTML, les ressources (images, CSS, etc.) et la structure de navigation.
 L'objectif principal est de créer des archives annuelles du site 1Village, permettant ainsi de préserver l'historique des activités et du contenu pour chaque année scolaire.
 
+L'archivage est réalisé par des scripts Typescript et la libraire Puppeteer. Cette librairie simule un utilisateur qui se rend sur le site 1Village via son navigateur pour ensuite télécharger le contenu du site. 
+Une fois l'archivage d'une année scolaire réalisé les données sont stockées sur AWS S3.
+Chaque année archivée est accessible depuis le site 1Village dans le `portail admin`, menu `Gérer`, `Paramétrer 1Village` puis `Archiver`. Un lien est disponible pour accéder a l'archive d'une année
+
+Exemple d'archive pour l'année 2023-2024 de l'environnement de Staging : `https://1v-staging.parlemonde.org/api/archives/2023-2024` 
+
 ## Technologies utilisées
 * Node.js (version 20.11.1)
 * TypeScript
